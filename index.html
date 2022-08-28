@@ -53,7 +53,7 @@
         ></a>
         <div>
           <div class="hgroup">
-            <h1>NormCap v0.3.8</h1>
+            <h1>NormCap v0.3.9</h1>
             <h2>
               <a
                 href="https://en.wikipedia.org/wiki/Optical_character_recognition"
@@ -75,7 +75,7 @@
           <ul>
             <li>
               <a
-                href="https://github.com/dynobo/normcap/releases/download/v0.3.8/NormCap-0.3.8-x86_64-Windows.msi"
+                href="https://github.com/dynobo/normcap/releases/download/v0.3.9/NormCap-0.3.9-x86_64-Windows.msi"
                 >NormCap-x86_64-<strong>Windows</strong>.msi</a
               >
               <small>~80 MB</small>
@@ -83,7 +83,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/dynobo/normcap/releases/download/v0.3.8/NormCap-0.3.8-x86_64.AppImage"
+                href="https://github.com/dynobo/normcap/releases/download/v0.3.9/NormCap-0.3.9-x86_64.AppImage"
                 >NormCap-x86_64-<strong>Linux</strong>.AppImage</a
               >
               <small>~78 MB</small>
@@ -91,7 +91,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/dynobo/normcap/releases/download/v0.3.8/NormCap-0.3.8-x86_64-macOS.dmg"
+                href="https://github.com/dynobo/normcap/releases/download/v0.3.9/NormCap-0.3.9-x86_64-macOS.dmg"
                 >NormCap-x86_64-<strong>-macOS</strong>.dmg</a
               >
               <small>~63 MB</small>
@@ -497,12 +497,14 @@
           <summary>
             [Windows] How can I write a log-file with debugging information?
           </summary>
-          <p>Run NormCap with from the "Terminal" with the following argument:</p>
-          <pre><code>C:\Users\&lt;USER-NAME&gt;\AppData\Local\Programs\NormCap\NormCap.exe -v debug</code></pre>
           <p>
-            After NormCap exits, you can find the debug and error output in the file:
+            On every start of NormCap, a fresh log file is automatically written to the
+            following location:
           </p>
-          <pre><code>C:\Users\&lt;USER-NAME&gt;\AppData\Local\Programs\NormCap\NormCap.exe.log</code></pre>
+          <pre><code>C:\Users\&lt;USER-NAME&gt;\AppData\Local\dynobo\NormCap\logs\normcap.log</code></pre>
+          (for error traceback) and
+          <pre><code>normcap-debug.log</code></pre>
+          (for additional details).
           <p>
             In case of problems,
             <a href="https://github.com/dynobo/normcap/issues"
