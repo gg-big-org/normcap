@@ -53,7 +53,7 @@
         ></a>
         <div>
           <div class="hgroup">
-            <h1>NormCap v0.3.12</h1>
+            <h1>NormCap v0.3.13</h1>
             <h2>
               <a
                 href="https://en.wikipedia.org/wiki/Optical_character_recognition"
@@ -75,7 +75,7 @@
           <ul>
             <li>
               <a
-                href="https://github.com/dynobo/normcap/releases/download/v0.3.12/NormCap-0.3.12-x86_64-Windows.msi"
+                href="https://github.com/dynobo/normcap/releases/download/v0.3.13/NormCap-0.3.13-x86_64-Windows.msi"
                 >NormCap-<strong>Windows</strong>-x86_64.msi</a
               >
               <small>~80 MB</small>
@@ -83,7 +83,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/dynobo/normcap/releases/download/v0.3.12/NormCap-0.3.12-x86_64.AppImage"
+                href="https://github.com/dynobo/normcap/releases/download/v0.3.13/NormCap-0.3.13-x86_64.AppImage"
                 >NormCap-<strong>Linux</strong>-x86_64.AppImage</a
               >
               <small>~78 MB</small>
@@ -91,7 +91,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/dynobo/normcap/releases/download/v0.3.12/NormCap-0.3.12-x86_64-macOS.dmg"
+                href="https://github.com/dynobo/normcap/releases/download/v0.3.13/NormCap-0.3.13-x86_64-macOS.dmg"
                 >NormCap-<strong>macOS</strong>-x86_64.dmg</a
               >
               <small>~63 MB</small>
@@ -488,26 +488,6 @@
             </li>
           </ul>
         </details>
-        <details id="faqs-windows-log">
-          <summary>
-            [Windows] How can I write a log-file with debugging information?
-          </summary>
-          <p>
-            On every start of NormCap, a fresh log file is automatically written to the
-            following location:
-          </p>
-          <pre><code>C:\Users\&lt;USER-NAME&gt;\AppData\Local\dynobo\NormCap\logs\normcap.log</code></pre>
-          (for error traceback) and
-          <pre><code>normcap-debug.log</code></pre>
-          (for additional details).
-          <p>
-            In case of problems,
-            <a href="https://github.com/dynobo/normcap/issues"
-              >create a new issue on GitHub</a
-            >
-            and include the information in the log file.
-          </p>
-        </details>
         <details id="faqs-macos-m1">
           <summary>[macOS] Does NormCap work on the M1 architecture?</summary>
           <p>
@@ -546,13 +526,13 @@
             <li>
               <strong>On Windows (msi):</strong><br>
               <p>
-                The debug log is always written to a file in the executable's folder: <code>C:\Users\&lt;USER-NAME&gt;\AppData\Local\Programs\NormCap\NormCap.exe.log</code>
+                The debug information is written to a log file in the executable's folder: <code>C:\Users\&lt;USER-NAME&gt;\AppData\Local\dynobo\NormCap\Logs\normacap-debug.log</code>
               </p>
             </li>
             <li>
-              <strong>On MacOS (dmg):</strong>
+              <strong>On macOS (dmg):</strong>
               <p>
-                Run: <code>$ flatpak run --arch=x86_64 --command=normcap com.github.dynobo.normcap -v debug</code>
+                Run: <code>$ /Applications/NormCap.app/Contents/MacOS/NormCap -v debug</code>
               </p>
             </li>
             <li>
@@ -659,6 +639,33 @@ libxcb-util1/hirsute 0.4.0-1 i386</code></pre>
             normcap with the <code>--tray</code> flag, and if nothing is shown in the
             system tray, proceed like in the question above.
           </p>
+        </details>
+        <details id="faqs-macos-empty-desktop">
+          <summary>[macOS] When NormCap is started, an empty desktop shows up</summary>
+          <p>This issue ususally occures on the after installing NormCap, either
+            for the first time or after an update.
+          </p>
+          <p>
+            This is a known issue related to macOS's permissions settings: If NormCap doesn't
+            have the system's permission to take a screenshot, an empty desktop will be shown.<br>
+           <small>(To be precise: NormCap doesn't <em>know</em> that it lacks permissions,
+            tries to take a screenshot nevertheless, which results in a screenshot of the
+            empty desktop.)</small>
+          </p>
+          <p>Steps to solve this:</p>
+          <ol>
+            <li>Close NormCap, if it is running.</li>
+            <li>Navigate to "System Preferences" → "Security & Privacy" → "Privacy" →
+              "Screen Recording" → "Click unlock".</li>
+            <li>Do you already see "NormCap" on the right side? If yes, "remove" [ – ]
+               it. <strong>Un-ticking the checkbox is not enough!</strong></li>
+            <li>Click "add" [＋] → "Applications" → "NormCap".</li>
+            <li>Confirm that you see NormCap on the right side with a checkmark in front of it.</li>
+            <li>Start NormCap, it should work now.</li>
+            <li>You might need to repeat those steps after installing a new version
+            of NormCap.</li>
+          </ol>
+          <p>Hopefully, this cumbersome user experience can be improved in a future release.</p>
         </details>
         <h4>Development</h4>
         <details id="faqs-no-such-file">
