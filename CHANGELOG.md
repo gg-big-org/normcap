@@ -5,6 +5,7 @@
 - All: Add possibility to capture by left-clicking (or double-clicking) the tray icon.
   This also improves a bit the situation regarding
   [#306](https://github.com/dynobo/normcap/issues/306).
+- All: Use Python 3.11 in pre-build packages.
 - All: Fix bug when running with Python 3.11
   [#311](https://github.com/dynobo/normcap/issues/311).
 - Windows: Improve the msi-installer by doing a clean uninstallation that removes also
