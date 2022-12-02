@@ -109,6 +109,7 @@ def set_environ_for_prebuild_package() -> None:
                 f"{bin_path.absolute().resolve()}:" + os.environ["PATH"]
             )
 
+    # TODO: Shouldn't be necessary to get tesseract bin differently than on Linux
     elif sys.platform == "darwin":
         if package == "nuitka":
             tesseract_bin = system_info.get_resources_path() / "tesseract" / "tesseract"
